@@ -43,6 +43,13 @@ class ServiceReservationTest {
     }
 
     @Test
+    void accepteDeuxCreneauxAdjacentsDansLOrdreInverse() {
+        service.reserver(salle12, "Salma", neufHeures.plusHours(2), neufHeures.plusHours(3), 10);
+        service.reserver(salle12, "Amine", neufHeures, neufHeures.plusHours(2), 30);
+        assertEquals(2, service.nombreDeReservations());
+    }
+
+    @Test
     void refuseSiLaCapaciteEstDepassee() {
         assertThrows(ReservationRefuseeException.class,
                 () -> service.reserver(salle12, "Amine", neufHeures, neufHeures.plusHours(1), 41));
